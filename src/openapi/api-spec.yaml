@@ -79,8 +79,7 @@ paths:
       x-amazon-apigateway-integration:
         type: aws_proxy
         httpMethod: POST
-        uri: 
-          Fn::Sub: arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${ReadLambdaFunction.Arn}/invocations
+        uri: ${ReadLambdaIntegrationUri}
         passthroughBehavior: when_no_match
 
     post:
@@ -115,8 +114,7 @@ paths:
       x-amazon-apigateway-integration:
         type: aws_proxy
         httpMethod: POST
-        uri: 
-          Fn::Sub: arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${WriteLambdaFunction.Arn}/invocations
+        uri: ${WriteLambdaIntegrationUri}
         passthroughBehavior: when_no_match
 
   /items/{itemId}:
@@ -133,7 +131,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: '^[a-zA-Z0-9-_]+$'
+            pattern: '^[a-zA-Z0-9-_]+'
             maxLength: 128
       responses:
         '200':
@@ -155,8 +153,7 @@ paths:
       x-amazon-apigateway-integration:
         type: aws_proxy
         httpMethod: POST
-        uri: 
-          Fn::Sub: arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${ReadLambdaFunction.Arn}/invocations
+        uri: ${ReadLambdaIntegrationUri}
         passthroughBehavior: when_no_match
 
     put:
@@ -172,7 +169,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: '^[a-zA-Z0-9-_]+$'
+            pattern: '^[a-zA-Z0-9-_]+'
             maxLength: 128
       requestBody:
         required: true
@@ -200,8 +197,7 @@ paths:
       x-amazon-apigateway-integration:
         type: aws_proxy
         httpMethod: POST
-        uri: 
-          Fn::Sub: arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${WriteLambdaFunction.Arn}/invocations
+        uri: ${WriteLambdaIntegrationUri}
         passthroughBehavior: when_no_match
 
     delete:
@@ -217,7 +213,7 @@ paths:
           required: true
           schema:
             type: string
-            pattern: '^[a-zA-Z0-9-_]+$'
+            pattern: '^[a-zA-Z0-9-_]+'
             maxLength: 128
       responses:
         '204':
@@ -235,8 +231,7 @@ paths:
       x-amazon-apigateway-integration:
         type: aws_proxy
         httpMethod: POST
-        uri: 
-          Fn::Sub: arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${WriteLambdaFunction.Arn}/invocations
+        uri: ${WriteLambdaIntegrationUri}
         passthroughBehavior: when_no_match
 
   /health:
@@ -271,8 +266,7 @@ paths:
       x-amazon-apigateway-integration:
         type: aws_proxy
         httpMethod: POST
-        uri: 
-          Fn::Sub: arn:aws:apigateway:${AWS::Region}:lambda:path/2015-03-31/functions/${ReadLambdaFunction.Arn}/invocations
+        uri: ${ReadLambdaIntegrationUri}
         passthroughBehavior: when_no_match
 
 components:

@@ -6,7 +6,7 @@ headers, and error handling for API Gateway integration.
 """
 
 import json
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, List
 
 
 class ResponseBuilder:
@@ -17,41 +17,175 @@ class ResponseBuilder:
     to ensure consistent API responses across all Lambda functions.
     """
     
-    @staticmethod
-    def success(data: Any = None, status_code: int = 200, headers: Dict[str, str] = None) -> Dict[str, Any]:
+    def __init__(self):
+        """Initialize response builder with default headers."""
+        self.default_headers = {
+            'Content-Type': 'application/json',
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Headers': 'Content-Type,X-Amz-Date,Authorization,X-Api-Key,X-Amz-Security-Token,X-Requested-With',
+            'Access-Control-Allow-Methods': 'GET,POST,PUT,DELETE,OPTIONS'
+        }
+    
+    def success(self, data: Any = None, status_code: int = 200) -> Dict[str, Any]:
         """
         Create a successful response.
         
         Args:
             data: Response data to include in body
             status_code: HTTP status code (default: 200)
-            headers: Additional headers to include
             
         Returns:
             API Gateway Lambda response dictionary
         """
-        response_headers = ResponseBuilder._get_default_headers()
-        if headers:
-            response_headers.update(headers)
-        
-        body = {}
-        if data is not None:
-            if isinstance(data, dict):
-                body = data
-            else:
-                body = {'data': data}
-        
         return {
             'statusCode': status_code,
-            'headers': response_headers,
-            'body': json.dumps(body, default=str, ensure_ascii=False)
+            'headers': self.default_headers,
+            'body': json.dumps(data, default=str, ensure_ascii=False) if data is not None else ''
         }
     
+    def created(self, data: Any = None) -> Dict[str, Any]:
+        """
+        Create a 201 Created response.
+        
+        Args:
+            data: Response data
+            
+        Returns:
+            API Gateway response dictionary
+        """
+        return {
+            'statusCode': 201,
+            'headers': self.default_headers,
+            'body': json.dumps(data, default=str, ensure_ascii=False) if data is not None else ''
+        }
+
+    def no_content(self) -> Dict[str, Any]:
+        """
+        Create a 204 No Content response.
+        
+        Returns:
+            API Gateway response dictionary
+        """
+        return {
+            'statusCode': 204,
+            'headers': self.default_headers,
+            'body': ''
+        }
+    
+    def bad_request(self, error_code: str, message: str, request_id: str, details: List[Dict[str, str]] = None) -> Dict[str, Any]:
+        """
+        Create a 400 Bad Request response.
+        
+        Args:
+            error_code: Application-specific error code
+            message: Human-readable error message
+            request_id: Request identifier for tracking
+            details: Additional error details
+            
+        Returns:
+            API Gateway response dictionary
+        """
+        error_response = {
+            'error': {
+                'code': error_code,
+                'message': message,
+                'requestId': request_id
+            }
+        }
+        
+        if details:
+            error_response['error']['details'] = details
+        
+        return {
+            'statusCode': 400,
+            'headers': self.default_headers,
+            'body': json.dumps(error_response, default=str, ensure_ascii=False)
+        }
+
+    def not_found(self, error_code: str, message: str, request_id: str) -> Dict[str, Any]:
+        """
+        Create a 404 Not Found response.
+        
+        Args:
+            error_code: Application-specific error code
+            message: Human-readable error message
+            request_id: Request identifier for tracking
+            
+        Returns:
+            API Gateway response dictionary
+        """
+        error_response = {
+            'error': {
+                'code': error_code,
+                'message': message,
+                'requestId': request_id
+            }
+        }
+        
+        return {
+            'statusCode': 404,
+            'headers': self.default_headers,
+            'body': json.dumps(error_response, default=str, ensure_ascii=False)
+        }
+
+    def conflict(self, error_code: str, message: str, request_id: str) -> Dict[str, Any]:
+        """
+        Create a 409 Conflict response.
+        
+        Args:
+            error_code: Application-specific error code
+            message: Human-readable error message
+            request_id: Request identifier for tracking
+            
+        Returns:
+            API Gateway response dictionary
+        """
+        error_response = {
+            'error': {
+                'code': error_code,
+                'message': message,
+                'requestId': request_id
+            }
+        }
+        
+        return {
+            'statusCode': 409,
+            'headers': self.default_headers,
+            'body': json.dumps(error_response, default=str, ensure_ascii=False)
+        }
+    
+    def internal_error(self, error_code: str, message: str, request_id: str) -> Dict[str, Any]:
+        """
+        Create a 500 Internal Server Error response.
+        
+        Args:
+            error_code: Application-specific error code
+            message: Human-readable error message
+            request_id: Request identifier for tracking
+            
+        Returns:
+            API Gateway response dictionary
+        """
+        error_response = {
+            'error': {
+                'code': error_code,
+                'message': message,
+                'requestId': request_id
+            }
+        }
+        
+        return {
+            'statusCode': 500,
+            'headers': self.default_headers,
+            'body': json.dumps(error_response, default=str, ensure_ascii=False)
+        }
+
+    # Legacy methods for backward compatibility
     @staticmethod
     def error(message: str, status_code: int = 400, error_code: str = None, 
               details: Any = None, headers: Dict[str, str] = None) -> Dict[str, Any]:
         """
-        Create an error response.
+        Create an error response (legacy method).
         
         Args:
             message: Error message
@@ -105,48 +239,6 @@ class ResponseBuilder:
             status_code=400,
             error_code='VALIDATION_ERROR',
             details=error_details if error_details else None
-        )
-    
-    @staticmethod
-    def not_found(message: str = "Resource not found", resource_id: str = None) -> Dict[str, Any]:
-        """
-        Create a not found error response (404 Not Found).
-        
-        Args:
-            message: Not found message
-            resource_id: ID of the resource that was not found
-            
-        Returns:
-            API Gateway Lambda response dictionary
-        """
-        details = {'resource_id': resource_id} if resource_id else None
-        
-        return ResponseBuilder.error(
-            message=message,
-            status_code=404,
-            error_code='NOT_FOUND',
-            details=details
-        )
-    
-    @staticmethod
-    def internal_error(message: str = "Internal server error", error_id: str = None) -> Dict[str, Any]:
-        """
-        Create an internal server error response (500 Internal Server Error).
-        
-        Args:
-            message: Error message (should be generic for security)
-            error_id: Unique error ID for tracking
-            
-        Returns:
-            API Gateway Lambda response dictionary
-        """
-        details = {'error_id': error_id} if error_id else None
-        
-        return ResponseBuilder.error(
-            message=message,
-            status_code=500,
-            error_code='INTERNAL_ERROR',
-            details=details
         )
     
     @staticmethod

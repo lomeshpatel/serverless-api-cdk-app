@@ -39,3 +39,18 @@ class DynamoDBError(DALException):
     def __init__(self, message: str, original_error: Exception = None):
         super().__init__(message, "DYNAMODB_ERROR")
         self.original_error = original_error
+
+
+class ItemAlreadyExistsError(DALException):
+    """Raised when attempting to create an item that already exists."""
+    
+    def __init__(self, message: str):
+        super().__init__(message, "ITEM_ALREADY_EXISTS")
+
+
+class DatabaseError(DALException):
+    """Raised when a database operation fails."""
+    
+    def __init__(self, message: str, original_error: Exception = None):
+        super().__init__(message, "DATABASE_ERROR")
+        self.original_error = original_error

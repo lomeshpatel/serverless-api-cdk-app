@@ -127,8 +127,8 @@ describe('ConfigurationFactory', () => {
 
       expect(localLayerConfig.compatibleRuntimes).toEqual([Runtime.PYTHON_3_11]);
       expect(devLayerConfig.compatibleRuntimes).toEqual([Runtime.PYTHON_3_11]);
-      expect(localLayerConfig.codePath).toBe('src/lambda/layers/shared');
-      expect(devLayerConfig.codePath).toBe('src/lambda/layers/shared');
+      expect(localLayerConfig.codePath).toBe('src/lambda/layers/shared-layer');
+      expect(devLayerConfig.codePath).toBe('src/lambda/layers/shared-layer');
     });
   });
 

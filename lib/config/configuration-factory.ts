@@ -101,7 +101,7 @@ export class ConfigurationFactory {
       layerName: `${this.environmentConfig.resourcePrefix}-shared-layer`,
       description: 'Shared dependencies and DAL for serverless API functions',
       compatibleRuntimes: [Runtime.PYTHON_3_11],
-      codePath: 'src/lambda/layers/shared'
+      codePath: 'src/lambda/layers/shared-layer'
     };
   }
 
