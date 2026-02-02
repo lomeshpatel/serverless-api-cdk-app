@@ -1,0 +1,46 @@
+{
+  "name": "serverless-api-cdk-app",
+  "version": "1.0.0",
+  "description": "Serverless API using AWS CDK with TypeScript, API Gateway, Lambda, and DynamoDB",
+  "main": "lib/app.js",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+    "test": "vitest --run",
+    "test:watch": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "cdk": "cdk",
+    "deploy": "cdk deploy",
+    "diff": "cdk diff",
+    "synth": "cdk synth",
+    "destroy": "cdk destroy"
+  },
+  "keywords": [
+    "aws",
+    "cdk",
+    "serverless",
+    "api-gateway",
+    "lambda",
+    "dynamodb",
+    "typescript"
+  ],
+  "author": "",
+  "license": "MIT",
+  "type": "commonjs",
+  "dependencies": {
+    "aws-cdk-lib": "^2.236.0",
+    "constructs": "^10.4.5"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.1.0",
+    "@vitest/ui": "^4.0.18",
+    "aws-cdk": "^2.1104.0",
+    "jest": "^30.2.0",
+    "ts-jest": "^29.4.6",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  }
+}

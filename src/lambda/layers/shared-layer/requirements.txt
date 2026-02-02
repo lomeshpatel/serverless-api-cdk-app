@@ -1,0 +1,9 @@
+# AWS SDK for Python
+boto3>=1.26.0,<2.0.0
+botocore>=1.29.0,<2.0.0
+
+# JSON handling for DynamoDB Decimal types
+# (boto3 includes this, but explicit for clarity)
+
+# Additional utilities that might be needed
+python-dateutil>=2.8.0,<3.0.0
